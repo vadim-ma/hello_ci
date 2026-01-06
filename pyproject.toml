@@ -15,8 +15,3 @@ license = { text = "MIT" }
 
 [project.scripts]
 hello = "hello.hello:main"
-
-[project.optional-dependencies]
-test = [
-    "pytest"
-]
