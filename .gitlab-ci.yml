@@ -1,16 +1,18 @@
+default:
+  image: python:3.13
+
 stages:
   - lint
+  - build
 
 flake8:
   stage: lint
-  image: python:3.13
   script:
     - pip install flake8
     - flake8 hello tests
 
 tests:
   stage: lint
-  image: python:3.13
   script:
     - pip install -e . pytest
     - pytest --junitxml=report.xml
@@ -18,3 +20,15 @@ tests:
     reports:
       junit: report.xml
 
+build:
+  stage: build
+  needs:
+    - flake8
+    - tests
+  script:
+    - pip install setuptools wheel build
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
