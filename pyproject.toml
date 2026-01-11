@@ -15,4 +15,3 @@ license = { text = "MIT" }
 
 [project.scripts]
 hello = "hello.hello:main"
-
