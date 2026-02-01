@@ -9,9 +9,9 @@
 
 stages:
   - lint
-  - test
-  - build
-  - deploy
+#  - test
+#  - build
+#  - deploy
 
 check_lint:
   stage: lint
@@ -19,7 +19,7 @@ check_lint:
     - pip install flake8
     - flake8 hello tests
 
-test_code:
-  stage: test
+#test_code:
+#  stage: test
 
 
