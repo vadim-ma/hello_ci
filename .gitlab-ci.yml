@@ -1,0 +1,25 @@
+#default:
+#  before_script:
+#    - echo "Prepare "
+#    -
+#  cache:
+#    key: "$CI_PROJECT_NAME"
+#    paths:
+#      - node_modules/ 
+
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+check_lint:
+  stage: lint
+  script:
+    - pip install flake8
+    - flake8 hello tests
+
+test_code:
+  stage: test
+
+
