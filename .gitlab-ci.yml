@@ -45,13 +45,7 @@ build_code:
     - pip install setuptools wheel build
     - echo "Start building package"
     - python -m build --sdist --wheel
-
-pack_code:
-  stage: build
-  needs: [build_code]
-#  dependencies:
-#    - build_code
-  script:
+    - echo "List builded files"
     - ls -lh dist
   artifacts:
     paths:
