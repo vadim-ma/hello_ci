@@ -1,33 +1,27 @@
 image: python:3.13
 
-#default:
-#  before_script:
-#    - echo "Prepare "
-#    -
-#  cache:
-#    key: "$CI_PROJECT_NAME"
-#    paths:
-#      - node_modules/ 
+default:
+  before_script:
+    - echo "Prepare tests and build environment"
+    - pip install flake8 pytest setuptools wheel build
+  cache:
+    key: "$CI_PROJECT_NAME"
+    paths:
+      - $(pip install path)/
 
 stages:
-#  - lint
   - test
   - build
-#  - deploy
 
-check_lint:
+lint:
   stage: test
   script:
-    - echo "Installing flake8"
-    - pip install flake8
     - echo "Run linter tests with flake8"
     - flake8 hello tests
 
-test_code:
+tests:
   stage: test
   script:
-    - echo "Installin pytest"
-    - pip install pytest
     - echo "Run pytest and save report to artifact"
     - pytest --junitxml=pytest_report.xml
   artifacts:
@@ -35,14 +29,12 @@ test_code:
     reports:
       junit: pytest_report.xml
 
-build_code:
+build:
   stage: build
   needs:
-    - test_code
-    - check_lint
+    - tests
+    - lint
   script:
-    - echo "Install requirements to build package"
-    - pip install setuptools wheel build
     - echo "Start building package"
     - python -m build --sdist --wheel
     - echo "List builded files"
