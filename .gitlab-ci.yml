@@ -11,17 +11,26 @@ image: python:3.13
 
 stages:
   - lint
-#  - test
+  - test
 #  - build
 #  - deploy
 
 check_lint:
   stage: lint
   script:
+    - echo "Installing flake8"
     - pip install flake8
+    - echo "Run linter tests with flake8"
     - flake8 hello tests
 
-#test_code:
-#  stage: test
-
-
+test_code:
+  stage: test
+  script:
+    - echo "Installin pytest"
+    - pip install pytest
+    - echo "Run pytest and save report to artifact"
+    - pytest --junitxml=pytest_report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: pytest_report.xml
