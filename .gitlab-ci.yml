@@ -12,7 +12,7 @@ image: python:3.13
 stages:
   - lint
   - test
-#  - build
+  - build
 #  - deploy
 
 check_lint:
@@ -34,3 +34,25 @@ test_code:
     when: always
     reports:
       junit: pytest_report.xml
+
+build_code:
+  stage: build
+  needs:
+    - test_code
+    - check_lint
+  script:
+    - echo "Install requirements to build package"
+    - pip install setuptools wheel build
+    - echo "Start building package"
+    - python -m build --sdist --wheel
+
+pack_code:
+  stage: build
+  needs: [build_code]
+#  dependencies:
+#    - build_code
+  script:
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
