@@ -10,13 +10,13 @@ image: python:3.13
 #      - node_modules/ 
 
 stages:
-  - lint
+#  - lint
   - test
   - build
 #  - deploy
 
 check_lint:
-  stage: lint
+  stage: test
   script:
     - echo "Installing flake8"
     - pip install flake8
