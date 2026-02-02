@@ -1,9 +1,15 @@
 stages:
-  - lint          # Добавляем этап lint
+  - lint
 
-lint_job:
+flake8:
   stage: lint
-  image: python:3.13
-  script:
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE
+  before_script:
+    - python -V
+    - pip install --upgrade pip
     - pip install flake8
-    - flake8 .
+  script:
+    - flake8 hello tests
+
