@@ -1,7 +1,5 @@
-cache:
-  key: lint-dependencies
-  paths:
-    - ~/.cache/pip/
+stages:
+  - lint          # Добавляем этап lint
 
 lint_job:
   stage: lint
