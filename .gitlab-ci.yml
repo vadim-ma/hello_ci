@@ -2,13 +2,21 @@ stages:
   - check
   - build
 
+# Общие шаги подготовки Python/pip
+.pip_setup: &pip_setup
+  - python -V
+  - pip install --upgrade pip
+
+# Общие зависимости, нужные для всех job (flake8, pytest, build)
+.pip_install_deps: &pip_install_deps
+  - pip install flake8 pytest setuptools wheel build
+
 flake8:
   stage: check
   image: python:3.12
   before_script:
-    - python -V
-    - pip install --upgrade pip
-    - pip install flake8
+    - *pip_setup
+    - *pip_install_deps
   script:
     - flake8 hello tests
 
@@ -16,9 +24,8 @@ tests:
   stage: check
   image: python:3.12
   before_script:
-    - python -V
-    - pip install --upgrade pip
-    - pip install pytest
+    - *pip_setup
+    - *pip_install_deps
   script:
     - pytest --junitxml=report.xml
   artifacts:
@@ -34,9 +41,8 @@ build:
     - job: flake8
     - job: tests
   before_script:
-    - python -V
-    - pip install --upgrade pip
-    - pip install setuptools wheel build
+    - *pip_setup
+    - *pip_install_deps
   script:
     - python -m build --sdist --wheel
     - ls -lh dist
