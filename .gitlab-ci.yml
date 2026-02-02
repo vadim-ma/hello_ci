@@ -1,6 +1,5 @@
 stages:
   - check
-  - build
 
 flake8:
   stage: check
@@ -25,23 +24,4 @@ tests:
     when: always
     reports:
       junit: report.xml
-    expire_in: 1 week
-
-build:
-  stage: build
-  image: python:3.12
-  needs:
-    - job: flake8
-    - job: tests
-  before_script:
-    - python -V
-    - pip install --upgrade pip
-    - pip install setuptools wheel build
-  script:
-    - python -m build --sdist --wheel
-    - ls -lh dist
-  artifacts:
-    when: on_success
-    paths:
-      - dist/
     expire_in: 1 week
