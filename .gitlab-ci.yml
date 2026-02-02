@@ -1,11 +1,9 @@
 stages:
-  - lint
+  - check
 
 flake8:
-  stage: lint
+  stage: check
   image: python:3.12
-  rules:
-    - if: $CI_PIPELINE_SOURCE
   before_script:
     - python -V
     - pip install --upgrade pip
@@ -13,3 +11,17 @@ flake8:
   script:
     - flake8 hello tests
 
+tests:
+  stage: check
+  image: python:3.12
+  before_script:
+    - python -V
+    - pip install --upgrade pip
+    - pip install pytest
+  script:
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    expire_in: 1 week
