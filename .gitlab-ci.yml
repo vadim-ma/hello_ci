@@ -1,5 +1,7 @@
+image: python:3.12
+
 stages:
-  - check
+  - lint
   - build
 
 # Общие шаги подготовки Python/pip
@@ -11,9 +13,8 @@ stages:
 .pip_install_deps: &pip_install_deps
   - pip install flake8 pytest setuptools wheel build
 
-flake8:
-  stage: check
-  image: python:3.12
+lint:
+  stage: lint
   before_script:
     - *pip_setup
     - *pip_install_deps
@@ -21,8 +22,7 @@ flake8:
     - flake8 hello tests
 
 tests:
-  stage: check
-  image: python:3.12
+  stage: lint
   before_script:
     - *pip_setup
     - *pip_install_deps
@@ -36,9 +36,8 @@ tests:
 
 build:
   stage: build
-  image: python:3.12
   needs:
-    - job: flake8
+    - job: lint
     - job: tests
   before_script:
     - *pip_setup
