@@ -1,0 +1,52 @@
+image: python:3.12
+
+stages:
+  - lint
+  - build
+
+# Общие шаги подготовки Python/pip
+.pip_setup: &pip_setup
+  - python -V
+  - pip install --upgrade pip
+
+# Общие зависимости, нужные для всех job (flake8, pytest, build)
+.pip_install_deps: &pip_install_deps
+  - pip install flake8 pytest setuptools wheel build
+
+lint:
+  stage: lint
+  before_script:
+    - *pip_setup
+    - *pip_install_deps
+  script:
+    - flake8 hello tests
+
+tests:
+  stage: lint
+  before_script:
+    - *pip_setup
+    - *pip_install_deps
+  script:
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    expire_in: 1 week
+
+build:
+  stage: build
+  needs:
+    - job: lint
+    - job: tests
+  before_script:
+    - *pip_setup
+    - *pip_install_deps
+  script:
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    when: on_success
+    paths:
+      - dist/
+    expire_in: 1 week
