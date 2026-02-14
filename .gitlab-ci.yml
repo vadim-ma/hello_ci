@@ -31,4 +31,5 @@ build app:
   artifacts:
     paths:
       - dist/*.tar.gz
+      - dist/*.whl
 
