@@ -7,6 +7,6 @@ default:
 
 lint:
   stage: test
-  scrypt:
+  script:
     - pip install flake8 -q
     - flake8 hello tests
