@@ -10,3 +10,14 @@ lint:
   script:
     - pip install flake8 -q
     - flake8 hello tests
+
+tests:
+  stage: test
+  script:
+    - pip install pytest -q
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
