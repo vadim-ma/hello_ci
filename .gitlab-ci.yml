@@ -1,0 +1,12 @@
+stages:
+  - test
+
+
+defailt:
+  image: python:3.13
+
+lint:
+  stage: test
+  scrypt:
+    - pip install flake8 -q
+    - flake8 hello tests
