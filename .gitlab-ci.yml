@@ -1,3 +1,8 @@
+.install_deps:
+  before_script:
+    - pip install pytest setuptools wheel build -q 
+
+
 stages:
   - test
   - build
@@ -8,14 +13,14 @@ default:
 
 lint:
   stage: test
+  extends: .install_deps
   script:
-    - pip install flake8 -q
     - flake8 hello tests
 
 tests:
   stage: test
+  extends: .install_deps
   script:
-    - pip install pytest -q
     - pytest --junitxml=report.xml
   artifacts:
     when: always
@@ -24,8 +29,8 @@ tests:
 
 build app:
   stage: build
+  extends: .install_deps
   script:
-    - pip install setuptools wheel build -q 
     - python -m build --sdist --wheel
     - ls -lh dist
   artifacts:
