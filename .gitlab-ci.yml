@@ -29,5 +29,6 @@ build app:
     - python -m build --sdist --wheel
     - ls -lh dist
   artifacts:
-    - dist/*.tar.gz
+    paths:
+      - dist/*.tar.gz
 
