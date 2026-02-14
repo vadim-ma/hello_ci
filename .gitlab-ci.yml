@@ -1,0 +1,40 @@
+.install_deps:
+  before_script:
+    - pip install flake8 pytest setuptools wheel build -q 
+
+
+stages:
+  - test
+  - build
+
+
+default:
+  image: python:3.13
+
+lint:
+  stage: test
+  extends: .install_deps
+  script:
+    - flake8 hello tests
+
+tests:
+  stage: test
+  extends: .install_deps
+  script:
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+build app:
+  stage: build
+  extends: .install_deps
+  script:
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/*.tar.gz
+      - dist/*.whl
+
