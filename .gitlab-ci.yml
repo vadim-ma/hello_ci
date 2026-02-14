@@ -1,6 +1,6 @@
 .install_deps:
   before_script:
-    - pip install pytest setuptools wheel build -q 
+    - pip install flake8 pytest setuptools wheel build -q 
 
 
 stages:
