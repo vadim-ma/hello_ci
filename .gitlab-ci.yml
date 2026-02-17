@@ -1,13 +1,41 @@
 stages:
   - lint
+  - build
   - test
 
-run_lint:
+cache:
+  key: hello-${COMMIT_REF_SLUG}
+  paths:
+    - /.cache/pip
+
+flake8_lint:
   image: python:3.12
   stage: lint
   script:
     - pip install flake8
     - flake8 .
+
+pylint_check:
+  image: python:3.12
+  stage: lint
+  script:
+    - pip install pylint
+    - pylint .
+
+bandit_security:
+  image: python:3.12
+  stage: lint
+  script:
+    - pip install bandit
+    - bandit .
+
+build_app:
+  image: python:3.12
+  stage: build
+  script:
+    - pip install -U build
+    - pip install -e .
+    - python -m build
 
 run_tests:
   image: python:3.12
