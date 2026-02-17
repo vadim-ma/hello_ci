@@ -3,12 +3,14 @@ stages:
   - test
 
 run_lint:
+  image: python:3.12
   stage: lint
   script:
     - pip install flake8
     - flake8 .
 
 run_tests:
+  image: python:3.12
   stage: test
   script:
     - pip install pytest
