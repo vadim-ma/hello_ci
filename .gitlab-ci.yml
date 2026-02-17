@@ -27,7 +27,7 @@ bandit_security:
   stage: lint
   script:
     - pip install bandit
-    - bandit .
+    - bandit -r .
 
 build_app:
   image: python:3.12
