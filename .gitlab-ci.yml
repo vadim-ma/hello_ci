@@ -1,0 +1,15 @@
+stages:
+  - lint
+  - test
+
+run_lint:
+  stage: lint
+  script:
+    - pip install flake8
+    - flake8 .
+
+run_tests:
+  stage: test
+  script:
+    - pip install pytest
+    - pytest --maxfail=1 -q
