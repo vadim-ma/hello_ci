@@ -43,6 +43,7 @@ run_tests:
   script:
     - pip install pytest
     - pytest --maxfail=1 --junitxml=report.xml -q
+  needs: []
   artifacts:
     when: always
     reports:
