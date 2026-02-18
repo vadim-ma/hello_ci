@@ -20,14 +20,20 @@ pylint_check:
   stage: lint
   script:
     - pip install pylint
-    - pylint .
+    - pylint . > pylint-report.txt
+  artifacts:
+    paths:
+      - pylint-report.txt
 
 bandit_security:
   image: python:3.12
   stage: lint
   script:
     - pip install bandit
-    - bandit -r .
+    - bandit -r . -f json -o bandit-report.json
+  artifacts:
+    paths:
+      - bandit-report.json
 
 build_app:
   image: python:3.12
@@ -43,7 +49,7 @@ run_tests:
   script:
     - pip install pytest
     - pytest --maxfail=1 --junitxml=report.xml -q
-  needs: []
+  needs: [ ]
   artifacts:
     when: always
     reports:
