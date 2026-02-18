@@ -13,7 +13,11 @@ flake8_lint:
   stage: lint
   script:
     - pip install flake8
-    - flake8 .
+    - flake8 . --output-file flake8.txt
+  artifacts:
+    when: always
+    paths:
+      - flake8.txt
 
 pylint_check:
   image: python:3.12
@@ -22,6 +26,7 @@ pylint_check:
     - pip install pylint
     - pylint . > pylint-report.txt
   artifacts:
+    when: always
     paths:
       - pylint-report.txt
 
@@ -32,6 +37,7 @@ bandit_security:
     - pip install bandit
     - bandit -r . -f json -o bandit-report.json
   artifacts:
+    when: always
     paths:
       - bandit-report.json
 
