@@ -42,4 +42,8 @@ run_tests:
   stage: test
   script:
     - pip install pytest
-    - pytest --maxfail=1 -q
+    - pytest --maxfail=1 --junitxml=report.xml -q
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
