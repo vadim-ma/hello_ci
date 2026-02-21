@@ -1,0 +1,14 @@
+.default-job:
+  script:
+    - pip install -e .[dev]
+  cache:
+    paths: .cache/pip
+
+stages:
+  - lint
+
+lint:
+  stage: lint
+  script:
+    - pip inatall flake8
+    - flake8 hello tests 
