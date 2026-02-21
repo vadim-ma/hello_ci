@@ -34,7 +34,7 @@ pylint_check:
 bandit_security:
   stage: lint
   script:
-    - bandit -r . -f json -o bandit-report.json
+    - bandit -c pyproject.toml -r . -f json -o bandit-report.json
   artifacts:
     when: always
     paths:

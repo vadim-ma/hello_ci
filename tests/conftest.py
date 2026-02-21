@@ -1,4 +1,4 @@
-"""Pytest configuration and path setup."""
+"""Pytest configuration and path setup"""
 import sys
 import os
 
