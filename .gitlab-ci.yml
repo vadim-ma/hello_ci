@@ -1,7 +1,7 @@
 stages:
   - lint
-  - build
   - test
+  - build
 
 cache:
   key: hello-${COMMIT_REF_SLUG}
@@ -41,14 +41,6 @@ bandit_security:
     paths:
       - bandit-report.json
 
-build_app:
-  image: python:3.12
-  stage: build
-  script:
-    - pip install -U build
-    - pip install -e .
-    - python -m build
-
 run_tests:
   image: python:3.12
   stage: test
@@ -60,3 +52,11 @@ run_tests:
     when: always
     reports:
       junit: report.xml
+
+build_app:
+  image: python:3.12
+  stage: build
+  script:
+    - pip install -U build
+    - pip install -e .
+    - python -m build
