@@ -16,3 +16,7 @@ license = { text = "MIT" }
 [project.scripts]
 hello = "hello.hello:main"
 
+[tool.bandit]
+exclude_dirs = ["tests" ]
+skips = ["B101"]
+
