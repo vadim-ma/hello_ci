@@ -53,10 +53,18 @@ run_tests:
     reports:
       junit: report.xml
 
-build_app:
+.build_app_base:
   image: python:3.12
   stage: build
   script:
     - pip install -U build
     - pip install -e .
     - python -m build
+
+build_app:
+  extends: .build_app_base
+
+build_app_manul:
+  extends: .build_app_base
+  needs: [ ]
+  when: manual
