@@ -54,7 +54,7 @@ run_tests:
   stage: test
   script:
     - pip install pytest
-    - pytest --maxfail=1 --junitxml=report.xml -q
+    - pytest --cov=hello --maxfail=1 --junitxml=report.xml -q
   needs: [ ]
   artifacts:
     when: always
