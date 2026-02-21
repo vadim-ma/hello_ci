@@ -24,4 +24,4 @@ def test_hello_title():
 
 def test_hello_unknown_mode():
     """Test unknown mode returns default greeting"""
-    assert hello("something") != "Hello world!"
+    assert hello("something") == "Hello world!"
