@@ -15,6 +15,7 @@ def hello(mode=None):
 
 
 def main():
+    """Parse arguments and print hello."""
     p = argparse.ArgumentParser()
     p.add_argument("--mode")
     args = p.parse_args()
