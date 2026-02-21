@@ -1,12 +1,11 @@
-.default-job:
-  script:
-    - pip install -e .[dev]
-  cache:
-    paths: .cache/pip
-
 stages:
+  - prepare
   - lint
 
+inatall:
+  stage: prepare
+  script: pip inatall -e .[dev]
+  
 lint:
   stage: lint
   script:
