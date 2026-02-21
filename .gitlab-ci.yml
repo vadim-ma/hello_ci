@@ -10,10 +10,12 @@ cache:
 
 image: python:3.13
 
+before_script:
+  - pip install -U flake8 pylint bandit pytest build setuptools wheel
+
 flake8_lint:
   stage: lint
   script:
-    - pip install flake8
     - flake8 . --output-file flake8.txt
   artifacts:
     when: always
@@ -23,7 +25,6 @@ flake8_lint:
 pylint_check:
   stage: lint
   script:
-    - pip install pylint
     - pylint . > pylint-report.txt
   artifacts:
     when: always
@@ -33,7 +34,6 @@ pylint_check:
 bandit_security:
   stage: lint
   script:
-    - pip install bandit
     - bandit -r . -f json -o bandit-report.json
   artifacts:
     when: always
@@ -43,7 +43,6 @@ bandit_security:
 run_tests:
   stage: test
   script:
-    - pip install pytest
     - pytest --maxfail=1 --junitxml=report.xml -q
   needs: [ ]
   artifacts:
@@ -54,10 +53,13 @@ run_tests:
 .build_app_base:
   stage: build
   script:
-    - pip install -U build setuptools wheel
     - pip install -e .
     - python -m build --sdist --wheel
     - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 hour
 
 build_app:
   extends: .build_app_base
