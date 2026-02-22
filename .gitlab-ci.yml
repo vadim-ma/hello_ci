@@ -1,16 +1,17 @@
 image: python:3.13
 
 stages:
-  - prepare
   - lint
   - test
   - build
 
-install:
-  stage: prepare
-  script: 
+default:
+  before_script:
     - pip install --upgrade pip
     - pip install -e .[dev]
+    - pip install flake8
+    - pip install pytest
+    - pip install build setuptools wheel
   artifacts:
     paths:
       - .cache/pip
@@ -18,7 +19,6 @@ install:
 lint:
   stage: lint
   script:
-    - pip install flake8
     - flake8 hello tests
     - echo "Линтинг завершился успешно"
   needs: ["install"] 
@@ -26,7 +26,6 @@ lint:
 test:
   stage: test
   script:
-    - pip install pytest
     - pytest --junitxml=report.xml
     - echo "Тесты завершились успешно"
   needs: ["install"]
@@ -36,11 +35,8 @@ test:
 
 build:
   stage: build
-  script:
-    - pip install build setuptools wheel
+  script:    
     - python -m build --sdist --wheel
     - ls -lh dist
     - echo "Сборка завершилась успешно"    
-  artifacts:
-    paths:
-      - dist/
+  needs: ["build"]
