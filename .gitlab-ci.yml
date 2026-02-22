@@ -29,6 +29,7 @@ test:
     - pip install pytest
     - pytest --junitxml=report.xml
     - echo "Тесты завершились успешно"
+  needs: ["install"]
   artifacts:
     reports:
       junit: report.xml
