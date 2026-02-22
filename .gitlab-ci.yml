@@ -40,3 +40,7 @@ build:
     - ls -lh dist
     - echo "Сборка завершилась успешно"    
   needs: ["test"]
+  artifacts:
+    paths:
+      - dist/
+
