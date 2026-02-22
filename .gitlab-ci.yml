@@ -1,13 +1,22 @@
+image: python:3.13
+
 stages:
   - prepare
   - lint
 
 inatall:
   stage: prepare
-  script: pip inatall -e .[dev]
+  script: 
+    - pip install --upgrade pip
+    - pip install -e .[dev]
+  artifacts:
+    path:
+      - .cache/pip
   
 lint:
   stage: lint
   script:
-    - pip inatall flake8
-    - flake8 hello tests 
+    - pip install flake8
+    - flake8 hello tests
+    - echo "Линтинг завершился успешно"
+  needs: ["install"] 
