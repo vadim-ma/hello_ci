@@ -4,6 +4,7 @@ stages:
   - prepare
   - lint
   - test
+  - build
 
 install:
   stage: prepare
@@ -31,3 +32,14 @@ test:
   artifacts:
     reports:
       junit: report.xml
+
+build:
+  stage: build
+  script:
+    - pip install build setuptools wheel
+    - python -m build --sdist --wheel
+    - ls -lh dist
+    - echo "Сборка завершилась успешно"    
+  artifacts:
+    paths:
+      - dist/
