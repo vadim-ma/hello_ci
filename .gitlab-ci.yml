@@ -21,14 +21,14 @@ lint:
   script:
     - flake8 hello tests
     - echo "Линтинг завершился успешно"
-  needs: ["install"] 
+  needs: [] 
 
 test:
   stage: test
   script:
     - pytest --junitxml=report.xml
     - echo "Тесты завершились успешно"
-  needs: ["install"]
+  needs: []
   artifacts:
     reports:
       junit: report.xml
