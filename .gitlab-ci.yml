@@ -39,4 +39,4 @@ build:
     - python -m build --sdist --wheel
     - ls -lh dist
     - echo "Сборка завершилась успешно"    
-  needs: ["build"]
+  needs: ["test"]
