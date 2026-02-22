@@ -3,6 +3,7 @@ image: python:3.13
 stages:
   - prepare
   - lint
+  - test
 
 install:
   stage: prepare
@@ -20,3 +21,13 @@ lint:
     - flake8 hello tests
     - echo "Линтинг завершился успешно"
   needs: ["install"] 
+
+test:
+  stage: test
+  script:
+    - pip install pytest
+    - pytest --junitxml=report.xml
+    - echo "Тесты завершились успешно"
+  artifacts:
+    reports:
+      junit: report.xml
