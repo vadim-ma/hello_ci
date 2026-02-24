@@ -5,5 +5,5 @@ lint_code:
     stage: lint
     image: python:3.13
     script:
-        - pip install flake 8
+        - pip install flake8
         - flake8 hello tests
