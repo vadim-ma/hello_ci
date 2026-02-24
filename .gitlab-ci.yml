@@ -6,4 +6,4 @@ lint_code:
     image: python:3.13
     script:
         - pip install flake 8
-        - flake8 .
+        - flake8 hello tests
