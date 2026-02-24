@@ -3,7 +3,7 @@ stages:
 
 lint_code:
     stage: lint
-    image: python 3.13
+    image: python:3.13
     script:
         - pip install flake 8
         - flake8 .
