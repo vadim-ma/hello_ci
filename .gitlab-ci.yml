@@ -1,8 +1,9 @@
 stages:
   - lint
   - test
+  - build
 
-lint_code:
+lint:
     stage: lint
     image: python:3.13
     script:
@@ -21,3 +22,18 @@ tests:
       junit: report.xml
   needs:
     - []
+
+build:
+  stage: build
+  needs:
+    - lint
+    - tests
+  image: python:3.13
+  script:
+    - pip install setuptools wheel build
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
+  
