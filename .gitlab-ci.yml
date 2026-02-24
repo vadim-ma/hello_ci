@@ -65,6 +65,11 @@ run_tests:
 
 build_app:
   extends: .build_app_base
+  needs:
+    - run_tests
+    - bandit_security
+    - pylint_check
+    - flake8_lint
 
 build_app_manul:
   extends: .build_app_base
