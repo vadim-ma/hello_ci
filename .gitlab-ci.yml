@@ -1,5 +1,6 @@
 stages:
   - lint
+  - test
 
 lint_code:
     stage: lint
@@ -9,7 +10,7 @@ lint_code:
         - flake8 hello tests
 
 tests:
-  stage: lint
+  stage: test
   image: python:3.13
   script:
     - pip install pytest
@@ -18,3 +19,5 @@ tests:
     when: always
     reports:
       junit: report.xml
+  needs:
+    - []
