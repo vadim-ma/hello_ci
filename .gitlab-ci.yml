@@ -1,0 +1,38 @@
+image: python:3.13
+
+stages:
+  - check
+  - build
+
+before_script:
+  - python -m pip install --upgrade pip
+  - pip install --no-cache-dir flake8 pytest setuptools wheel build
+
+lint:
+  stage: check
+  script:
+    - flake8 hello tests
+
+tests:
+  stage: check
+  script:
+    - mkdir -p reports
+    - pytest --junitxml=reports/junit.xml
+  artifacts:
+    when: always
+    reports:
+      junit: reports/junit.xml
+    paths:
+      - reports/junit.xml
+    expire_in: 1 week
+
+build:
+  stage: build
+  script:
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/*.tar.gz
+      - dist/*.whl
+    expire_in: 1 week

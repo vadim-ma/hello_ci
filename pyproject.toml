@@ -16,3 +16,7 @@ license = { text = "MIT" }
 [project.scripts]
 hello = "hello.hello:main"
 
+[tool.setuptools]
+# Не включаем папку с отчётами CI в пакет
+packages = ["hello"]
+
