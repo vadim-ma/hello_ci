@@ -1,0 +1,77 @@
+image: python:3.13
+variables:
+  PIP_CACHE_DIR: "${CI_PROJECT_DIR}/.cache/pip"
+before_script:
+  - python -m pip install -U flake8 pylint bandit pytest build setuptools wheel
+  - python -m pip install -e .
+cache:
+  key:
+    files:
+      - pyproject.toml
+  paths:
+    - .cache/pip
+
+stages:
+  - lint
+  - test
+  - build
+
+flake8_lint:
+  stage: lint
+  script:
+    - flake8 . --output-file flake8.txt
+  artifacts:
+    when: always
+    paths:
+      - flake8.txt
+
+pylint_check:
+  stage: lint
+  script:
+    - pylint . > pylint-report.txt
+  artifacts:
+    when: always
+    paths:
+      - pylint-report.txt
+
+bandit_security:
+  stage: lint
+  script:
+    - bandit -c pyproject.toml -r . -f json -o bandit-report.json
+  artifacts:
+    when: always
+    paths:
+      - bandit-report.json
+
+run_tests:
+  stage: test
+  script:
+    - pytest --maxfail=1 --junitxml=report.xml -q
+  needs: [ ]
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+.build_app_base:
+  stage: build
+  script:
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 hour
+
+build_app:
+  extends: .build_app_base
+  needs:
+    - run_tests
+    - bandit_security
+    - pylint_check
+    - flake8_lint
+
+build_app_manul:
+  extends: .build_app_base
+  needs: [ ]
+  when: manual

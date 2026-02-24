@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+"""Hello module"""
 import argparse
 
 
 def hello(mode=None):
+    """Transform greeting message based on passed mode"""
     s = "Hello world!"
     if mode == "upper":
         s = s.upper()
@@ -15,6 +17,7 @@ def hello(mode=None):
 
 
 def main():
+    """Parse arguments and print hello"""
     p = argparse.ArgumentParser()
     p.add_argument("--mode")
     args = p.parse_args()
@@ -24,4 +27,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
