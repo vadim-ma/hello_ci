@@ -24,6 +24,6 @@ build_app:
     - pip install setuptools wheel build
     - python -m build --sdist --wheel
     - ls -lh dist
-artifacts:
-  paths:
+  artifacts:
+   paths:
     - dist/
