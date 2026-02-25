@@ -3,6 +3,7 @@ image: python:3.13
 stages:
   - lint
   - tests
+  - build
 
 flake8:
   stage: lint
@@ -15,3 +16,14 @@ test:
   script:
     - pip install pytest
     - pytest --junitxml=report.xml
+
+build_app:
+  stage: build
+  needs: [flake8, test]
+  script:
+    - pip install setuptools wheel build
+    - python -m build --sdist --wheel
+    - ls -lh dist
+artifacts:
+  paths:
+    - dist/
