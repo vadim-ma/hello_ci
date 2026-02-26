@@ -12,6 +12,7 @@ def hello(mode=None):
         s = s.title()
 
     return s
+    
 
 def main():
     p = argparse.ArgumentParser()
