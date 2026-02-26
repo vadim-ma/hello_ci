@@ -25,5 +25,5 @@ build_app:
     - python -m build --sdist --wheel
     - ls -lh dist
   artifacts:
-   paths:
-    - dist/
+    paths:
+      - dist/ 
