@@ -13,7 +13,6 @@ def hello(mode=None):
 
     return s
 
-echo " " >> hello/hello.py
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--mode")
