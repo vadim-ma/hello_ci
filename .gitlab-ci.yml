@@ -1,18 +1,17 @@
-
 image: python:3.13
 
-# Переменная для хранения кэша pip внутри проекта
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
 
-# Общий кэш для всех задач
 cache:
   paths:
     - .cache/pip
 
 stages:
   - check
+  - build
 
+# Линтер
 flake8_lint:
   stage: check
   before_script:
@@ -20,13 +19,29 @@ flake8_lint:
   script:
     - flake8 hello tests
 
+# Тесты
 unit_tests:
-   stage: check
-   before_script:
+  stage: check
+  before_script:
     - pip install pytest
-   script:
-    - pytest --junitxml=report.xml tests
-   artifacts:
+  script:
+    - pytest --junitxml=report.xml
+  artifacts:
     when: always
     reports:
       junit: report.xml
+
+# Сборка пакета
+build_package:
+  stage: build
+  before_script:
+    - pip install setuptools wheel build
+  script:
+    # Собираем sdist и wheel
+    - python -m build --sdist --wheel
+    # Выводим список файлов и их размеры
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
