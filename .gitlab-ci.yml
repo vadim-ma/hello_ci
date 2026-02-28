@@ -1,12 +1,32 @@
 
 image: python:3.13
 
+# Переменная для хранения кэша pip внутри проекта
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+# Общий кэш для всех задач
+cache:
+  paths:
+    - .cache/pip
+
 stages:
-  - lint
+  - check
 
 flake8_lint:
-  stage: lint
+  stage: check
   before_script:
     - pip install flake8
   script:
     - flake8 hello tests
+
+unit_tests:
+   stage: check
+   before_script:
+    - pip install pytest
+   script:
+    - pytest --junitxml=report.xml tests
+   artifacts:
+    when: always
+    reports:
+      junit: report.xml
