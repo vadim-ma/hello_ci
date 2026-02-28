@@ -7,23 +7,24 @@ cache:
   paths:
     - .cache/pip
 
+# Скрытая секция с общим before_script
+.setup_env: &setup_env
+  before_script:
+    - pip install flake8 pytest setuptools wheel build
+
 stages:
   - check
   - build
 
-# Линтер
 flake8_lint:
+  <<: *setup_env
   stage: check
-  before_script:
-    - pip install flake8
   script:
     - flake8 hello tests
 
-# Тесты
 unit_tests:
+  <<: *setup_env
   stage: check
-  before_script:
-    - pip install pytest
   script:
     - pytest --junitxml=report.xml
   artifacts:
@@ -31,15 +32,11 @@ unit_tests:
     reports:
       junit: report.xml
 
-# Сборка пакета
 build_package:
+  <<: *setup_env
   stage: build
-  before_script:
-    - pip install setuptools wheel build
   script:
-    # Собираем sdist и wheel
     - python -m build --sdist --wheel
-    # Выводим список файлов и их размеры
     - ls -lh dist
   artifacts:
     paths:
