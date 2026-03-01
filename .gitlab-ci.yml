@@ -1,8 +1,7 @@
 image: python:3.13
 
 stages:
-  - lint
-  - tests
+  - test
   - build
 
 before_script:
@@ -10,17 +9,21 @@ before_script:
   - pip install flake8 pytest setuptools wheel build
 
 flake8:
-  stage: lint
+  stage: test
   script:
     - flake8 hello tests
 
 test:
-  stage: tests
+  stage: test
   script:
     - pytest --junitxml=report.xml
+  artifacts:
+    reports:
+      junit: report.xml
 
 build_app:
   stage: build
+  needs: [flake8, test]
   script:
     - python -m build --sdist --wheel
     - ls -lh dist
