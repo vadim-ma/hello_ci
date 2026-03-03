@@ -16,6 +16,7 @@ stages:
   - check
   - build
 
+# тесты и линтер запускаются в одной stage: check
 flake8_lint:
   <<: *setup_env
   stage: check
@@ -35,6 +36,10 @@ unit_tests:
 build_package:
   <<: *setup_env
   stage: build
+  # сборка начнется после успешного окончания обеих задач
+  needs:
+    - job: flake8_lint
+    - job: unit_tests
   script:
     - python -m build --sdist --wheel
     - ls -lh dist
