@@ -1,5 +1,6 @@
 stages:
   - verify
+  - build
 
 image: python:3.13
 
@@ -18,3 +19,13 @@ tests:
     when: always
     reports:
       junit: report.xml
+
+build:
+  stage: build
+  script:
+    - pip install setuptools wheel build
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/*
