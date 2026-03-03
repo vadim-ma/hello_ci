@@ -4,16 +4,17 @@ stages:
 
 image: python:3.13
 
+before_script:
+  - pip install flake8 pytest setuptools wheel build
+
 link:
   stage: verify
   script:
-    - pip install flake8
     - flake8 hello tests
 
 tests:
   stage: verify
   script:
-    - pip install pytest
     - pytest --junitxml=report.xml
   artifacts:
     when: always
@@ -23,7 +24,6 @@ tests:
 build:
   stage: build
   script:
-    - pip install setuptools wheel build
     - python -m build --sdist --wheel
     - ls -lh dist
   artifacts:
