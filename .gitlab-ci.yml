@@ -4,7 +4,7 @@ stages:
 
 image: python:3.13
 
-flake8_lint:
+link:
   stage: verify
   script:
     - pip install flake8
