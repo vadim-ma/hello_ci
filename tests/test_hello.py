@@ -2,7 +2,7 @@ from hello.hello import hello
 
 
 def test_hello_default():
-    assert hello() == "Hello world!"
+    assert hello() == "Hello world! 11"
 
 
 def test_hello_upper():
@@ -19,3 +19,4 @@ def test_hello_title():
 
 def test_hello_unknown_mode():
     assert hello("something") == "Hello world!"
+
