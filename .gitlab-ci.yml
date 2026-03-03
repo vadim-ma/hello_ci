@@ -1,10 +1,20 @@
 stages:
-  - lint
+  - verify
 
 image: python:3.13
 
 flake8_lint:
-  stage: lint
+  stage: verify
   script:
     - pip install flake8
     - flake8 hello tests
+
+tests:
+  stage: verify
+  script:
+    - pip install pytest
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
