@@ -1,0 +1,34 @@
+image: python:3.13
+
+stages:
+  - test
+  - build
+
+before_script:
+  - pip install flake8 pytest setuptools wheel build
+
+lint:
+  stage: test
+  script:
+    - flake8 hello tests
+
+tests:
+  stage: test
+  script:
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+build:
+  stage: build
+  needs:
+    - lint
+    - tests
+  script:
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
