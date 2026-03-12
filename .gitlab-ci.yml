@@ -1,0 +1,39 @@
+image: python:3.13
+
+stages:
+  - lint
+  - test
+  - build
+
+before_script:
+  - pip install --upgrade pip
+
+lint-job:
+  stage: lint
+  before_script:
+    - pip install flake8
+  script:
+    - flake8 hello tests
+
+test-job:
+  stage: test
+  before_script:
+    - pip install pytest pytest-cov
+  script:
+    - pytest --cov=hello tests/
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+
+build-job:
+  stage: build
+  before_script:
+    - pip install build
+  script:
+    - python -m build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
