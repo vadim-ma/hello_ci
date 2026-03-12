@@ -1,0 +1,15 @@
+stages:
+  - lint
+  - test
+
+lint_code:
+  stage: lint
+  script:
+    - pip install flake8
+    - flake8 my_project
+
+pytest:
+  stage: test
+  script:
+    - pip install pytest
+    - pytest
