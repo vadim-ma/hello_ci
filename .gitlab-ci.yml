@@ -24,9 +24,6 @@ test-job:
     when: always
     reports:
       junit: report.xml
-      coverage_report:
-        coverage_format: cobertura
-        path: coverage.xml
 
 build-job:
   stage: build
