@@ -1,0 +1,46 @@
+image: python:3.13
+
+stages:
+  - lint
+  - test
+  - build
+
+default:
+  before_script:
+    - pip install --upgrade pip
+    - pip install -e .[dev]
+    - pip install flake8
+    - pip install pytest
+    - pip install build setuptools wheel
+  artifacts:
+    paths:
+      - .cache/pip
+  
+lint:
+  stage: lint
+  script:
+    - flake8 hello tests
+    - echo "Линтинг завершился успешно"
+  needs: [] 
+
+test:
+  stage: test
+  script:
+    - pytest --junitxml=report.xml
+    - echo "Тесты завершились успешно"
+  needs: []
+  artifacts:
+    reports:
+      junit: report.xml
+
+build:
+  stage: build
+  script:    
+    - python -m build --sdist --wheel
+    - ls -lh dist
+    - echo "Сборка завершилась успешно"    
+  needs: ["test"]
+  artifacts:
+    paths:
+      - dist/
+
