@@ -19,3 +19,4 @@ def test_hello_title():
 
 def test_hello_unknown_mode():
     assert hello("something") == "Hello world!"
+    
