@@ -8,16 +8,20 @@ before_script:
 
 stages:
   - lint
-  - test
 
-lint_code:
+lint:
   stage: lint
   script:
     - pip install flake8
-    - flake8 my_project
+    - flake8 hello tests
 
-pytest:
-  stage: test
-  script:
-    - pip install pytest
-    - pytest
+tests:
+  stage: lint  
+  script:    
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+
