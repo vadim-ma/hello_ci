@@ -28,9 +28,10 @@ test-job:
 build-job:
   stage: build
   before_script:
-    - pip install build
+    - pip install setuptools wheel build
   script:
-    - python -m build
+    - python -m build --sdist --wheel
+    - ls -lh dist/
   artifacts:
     paths:
       - dist/
