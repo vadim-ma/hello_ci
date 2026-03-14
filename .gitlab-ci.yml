@@ -1,6 +1,7 @@
 stages:
   - lint
   - test
+  - build
 
 image: python:3.13
 
@@ -20,3 +21,10 @@ pytest:
     when: always
     reports:
       junit: report.xml
+
+build:
+  stage: build
+  script:
+    - python -m build --sdist --wheel
+  artifacts:
+    path: dist/
