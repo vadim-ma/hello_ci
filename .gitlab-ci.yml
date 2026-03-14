@@ -5,17 +5,30 @@ stages:
 
 image: python:3.13
 
-flake8:
+.lint-stage-template:
   stage: lint
-  script:
+  before_script:
     - pip install flake8
+
+.test-stage-template:
+  stage: test
+  before_script:
+    - pip install pytest
+
+.build-stage-template:
+  stage: build
+  before_script:
+    - pip install build wheel setuptools
+
+flake8:
+  extends: .lint-stage-template 
+  script:
     - flake8 hello tests
 
 pytest:
-  stage: test
+  extends: .test-stage-template 
   needs: []
   script:
-    - pip install pytest
     - pytest tests --junitxml=report.xml
   artifacts:
     when: always
@@ -23,9 +36,8 @@ pytest:
       junit: report.xml
 
 build:
-  stage: build
+  extends: .build-stage-template
   script:
-    - pip install build wheel setuptools
     - python -m build --sdist --wheel
     - ls -lh dist
   artifacts:
