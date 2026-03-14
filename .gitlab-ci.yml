@@ -12,6 +12,7 @@ flake8:
 
 pytest:
   stage: test
+  needs: []
   script:
     - pip install pytest
     - pytest tests --junitxml=report.xml
