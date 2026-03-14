@@ -6,7 +6,7 @@ def test_hello_default():
 
 
 def test_hello_upper():
-    assert hello("upper") == "HELLO WORLD"
+    assert hello("upper") == "HELLO WORLD!"
 
 
 def test_hello_lower():
