@@ -27,6 +27,7 @@ build:
   script:
     - pip install build wheel setuptools
     - python -m build --sdist --wheel
+    - ls -lh dist
   artifacts:
     paths: 
       - dist/
