@@ -1,0 +1,10 @@
+stages:
+  - lint
+
+image: python:3.13
+
+flake8:
+  stage: lint
+  script:
+    - pip install flake8
+    - flake8 hello tests
