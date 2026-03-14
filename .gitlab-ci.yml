@@ -27,4 +27,5 @@ build:
   script:
     - python -m build --sdist --wheel
   artifacts:
-    paths: "dist/"
+    paths: 
+      - dist/
