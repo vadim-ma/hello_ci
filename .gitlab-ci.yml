@@ -14,6 +14,7 @@ tests:
   script:
     - pip install pytest
     - pytest --junit-xml=junit.xml
+  needs: []
   artifacts:
     reports:
       junit: junit.xml
