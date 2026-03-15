@@ -12,8 +12,8 @@ flake:
 tests:
   stage: tests
   script:
-    - pip install pytest --junit-xml=junit.xml
-    - pytest
+    - pip install pytest
+    - pytest --junit-xml=junit.xml
   artifacts:
     reports:
       junit: junit.xml
