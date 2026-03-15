@@ -1,9 +1,19 @@
 image: python:3.13
 stages:
   - lint
+  - tests
 
 flake:
   stage: lint
   script:
     - pip install flake8
     - flake8 hello tests
+
+tests:
+  stage: tests
+  script:
+    - pip install pytest --junit-xml=junit.xml
+    - pytest
+  artifacts:
+    reports:
+      junit: junit.xml
