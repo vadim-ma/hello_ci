@@ -1,82 +1,44 @@
-# Hello World CLI
+# Process Report
 
+## Stage 1
 
-Простое консольное приложение, которое выводит "Hello world!" в разных регистрах.
+Run the command after deleting `script.sh` and checking `my.log`:
 
+    ps aux | grep script.sh
 
-# 🚀 Использование
+**Example output:**
 
-После установки доступна команда hello:
+    root        1192  0.0  0.1  17132  7028 pts/0    S    20:15   0:00 sudo /opt/script.sh
+    root        1193  0.0  0.0  17132  2540 pts/1    Ss+  20:15   0:00 sudo /opt/script.sh
+    root        1194  0.0  0.0   2800  1920 pts/1    S    20:15   0:00 sh /opt/script.sh
+    ubuntu      1559  0.0  0.0   7084  2236 pts/0    S+   20:18   0:00 grep --color=auto script.sh
 
-## Простой вывод
-`./hello`
+------------------------------------------------------------------------
 
-## В верхнем регистре
-`./hello --mode=upper`
+## Stage 2
 
-## В нижнем регистре
-`./hello --mode=lower`
+Analyze the output and identify PIDs associated with `script.sh`. Then
+inspect the `/proc` directory:
 
-## В формате заголовка
-`./hello --mode=title`
+    sudo ls -la /proc/1192/fd/ | grep deleted
+    sudo ls -la /proc/1193/fd/ | grep deleted
+    sudo ls -la /proc/1194/fd/ | grep deleted
 
-# 🛠 Разработка
+**Example output:**
 
-1. Клонируйте репозиторий:
-```
-      git clone https://gitlab.com/your-username/hello-world-cli.git
-      cd hello-world-cli
-```
+    lr-x------ 1 root root 64 Mar 18 20:19 10 -> /opt/script.sh (deleted)
 
+------------------------------------------------------------------------
 
-2. Установите зависимости для разработки:
-      `pip install -e .[dev]`
+## Stage 3
 
+Read the deleted file descriptor:
 
-3. Запустите тесты:
-      `pytest`
+    sudo cat /proc/1194/fd/10
 
+**Example output:**
 
-4. Проверьте стиль кода:
-      `flake8 .`
-
-
-# 🧪 Тестирование
-
-Проект использует pytest для тестирования. Запустите тесты командой:
-
-`pytest --cov=hello`
-
-# 📦 Сборка пакета
-
-Чтобы собрать пакет, выполните:
-
-`python -m build`
-
-Собранные пакеты будут находиться в папке dist/.
-
-# 🤝 Вклад в проект
-
-1. Создайте форк репозитория
-2. Создайте ветку для вашей фичи (git checkout -b feature/amazing-feature)
-3. Зафиксируйте изменения (git commit -m 'Add some amazing feature')
-4. Запушьте изменения (git push origin feature/amazing-feature)
-5. Откройте Pull Request
-
----
-
-## 🔍 Дополнительно
-
-### Поддерживаемые версии Python
-- Python 3.8 и выше
-
-### Зависимости
-- Требуемые зависимости указаны в pyproject.toml
-
-### Обратная связь
-Если у вас есть вопросы или предложения, создайте issue в репозитории.
-
----
-
-Приятного использования! 👋```
-
+    while true; do
+      date >> /opt/my.log
+      sleep 1
+    done

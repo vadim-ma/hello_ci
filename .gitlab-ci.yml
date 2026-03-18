@@ -1,0 +1,33 @@
+image: python:3.13
+
+stages:
+  - check
+  - build
+
+before_script:
+  - pip install --upgrade pip
+  - pip install flake8 pytest pytest-cov setuptools wheel build
+
+lint-job:
+  stage: check
+  script:
+    - flake8 hello tests
+
+test-job:
+  stage: check
+  script:
+    - pytest --cov=hello --junitxml=report.xml tests/
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+build-job:
+  stage: build
+  script:
+    - python -m build --sdist --wheel
+    - ls -lh dist/
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
