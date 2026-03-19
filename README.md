@@ -2,9 +2,9 @@
       - pstree -g
 
 2. Далее необходимо узнать номер файлового дескриптора удалённого файла для запущенного процесса
-      - lsof -p <PID> | grep deleted
+      - lsof -p 'PID' | grep deleted
 
 3. Берём этот номер и смотрим содержимое
-      - cat /proc/<PID>/fd/<FD_NUMBER>
+      - cat /proc/'PID'/fd/'FD_NUMBER'
 
 4. Получаем код нашей программы      
